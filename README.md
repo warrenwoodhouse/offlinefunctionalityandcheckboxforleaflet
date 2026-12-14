@@ -9,7 +9,10 @@ Add this code to the top of the map page, just after the tag `<body>`.
 
 ```
 <body>
-<script src="https://warrenwoodhouse.github.io/maps/plugins/offlinefunctionalityandcheckbox/plugin.js"></script>
+<!-- Offline Functionality and Checkbox for Leaflet Plugin -->
+<!-- Author: Warren Woodhouse - github.com/warrenwoodhouse -->
+<!-- Documentation, Installation Instructions & Embed URL: warrenwoodhouse.github.io/offlinefunctionalityandcheckbox -->
+<script src="plugin.js"></script>
 <script src="serviceworker.js"></script>
 ```
 
@@ -33,6 +36,12 @@ $ {window.MapFeatures.locationFoundControl(loc.id)}
 ```
 
 That code above goes before the `<button class="share-btn" onclick="copyShareableUrl('${loc.id}')>📋 Copy Share Link</button>` code.
+
+If you’re stuck here, check out the source file for one of my map pages found in the [Maps repository](https://github.com/warrenwoodhouse/maps).
+
+# Changelog
+* 14th December 2026 at 5:56 pm: Copied the files from the subfolder in the maps repository to its own repository
+* 14th December 2026 at 10:00 am: Created plugin
 
 # Issues
 [CLICK HERE](https://github.com/arrenwoodhouse/forums/issues/new?title=Offline%20Functionality%20and%20Checkboxes%20for%20Leaflet%20Plugin&label=plugins,bug,maps) to report an issue.
