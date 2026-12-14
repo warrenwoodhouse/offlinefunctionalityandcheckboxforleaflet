@@ -18,31 +18,35 @@ Add this code to the top of the map page, just after the tag `<body>`.
 
 A copy of the Service Worker file needs to be added to each map folder for this to work.
 
-## Add this to the popup-text div class call
-This code, shown below, goes after the `</div>` during the `<div class="popup-text">` call.
+## Update a map page
+
+Add the found control inside the popup template, after the location details:
 
 ```
-${window.MapFeatures.locationFoundControl(loc.id)}
+const popupContent = `
+    <div class="popup-text">
+        <strong>${loc.name}</strong>
+        <strong>ID: ${loc.id}</strong>
+        <strong>Description: ${loc.description}</strong>
+    </div>
+    ${window.MapFeatures.locationFoundControl(loc.id)}
+`;
 ```
 
-Like this!
-```
-<div class="popup-text">
-<strong>${loc.name}</strong>
-<strong>ID: ${loc.id}</strong>
-<strong>Description: ${loc.description}</strong>
-</div>
-$ {window.MapFeatures.locationFoundControl(loc.id)}
-```
-
-After creating the Leaflet marker for that location, register it with the plugin:
+Keep your existing marker options and filter setup. Immediately after creating the Leaflet marker, register it:
 
 ```
-const marker = L.marker([loc.y, loc.x]).bindPopup(popupContent);
+const marker = L.marker([loc.y, loc.x], { icon: customIcons[loc.icon] })
+    .bindPopup(popupContent);
 window.MapFeatures.registerLocationMarker(loc.id, marker);
+
+// Keep the map's existing filter-group setup here.
+if (filterGroups[loc.type]) {
+    marker.addTo(filterGroups[loc.type].group);
+}
 ```
 
-That code above goes before the `<button class="share-btn" onclick="copyShareableUrl('${loc.id}')>📋 Copy Share Link</button>` code.
+Do not put `registerLocationMarker` inside the popup template. It must run after `marker` is created; calling it earlier can stop map initialization and leave markers and filters unavailable. The plugin dims the icon only when **Found** is checked and restores its default appearance when unchecked.
 
 If you’re stuck here, check out the source file for one of my map pages found in the [Maps repository](https://github.com/warrenwoodhouse/maps).
 
